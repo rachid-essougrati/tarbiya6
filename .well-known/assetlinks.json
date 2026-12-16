@@ -1,0 +1,8 @@
+[{
+      "relation": ["delegate_permission/common.handle_all_urls"],
+      "target": {
+        "namespace": "android_app",
+        "package_name": "com.rachidessougrati.tarbiya6",
+        "sha256_cert_fingerprints": ["A8:AC:B6:35:AE:DC:A4:B3:93:56:B7:75:44:D4:06:C2:46:96:A3:1B:C2:93:1A:AC:F4:6B:E4:AE:BE:C1:14:B7"]
+      }
+    }]
