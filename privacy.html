@@ -21,6 +21,7 @@
   li{margin:4px 0}
   .muted{color:var(--muted)}
   .chip{display:inline-block;background:#EAF3EC;color:var(--green-d);border-radius:999px;padding:2px 12px;font-size:13px;margin-inline-end:6px}
+  code{background:#F1F4EF;border:1px solid var(--line);border-radius:6px;padding:1px 6px;font-size:14px;direction:ltr;display:inline-block}
   a{color:var(--green)}
   hr{border:0;border-top:1px solid var(--line);margin:32px 0}
   .en{direction:ltr;text-align:left}
@@ -31,29 +32,38 @@
 <header>
   <div class="wrap">
     <div class="mark"><svg viewBox="0 0 48 48" width="30" height="30"><rect x="0" y="0" width="48" height="48" rx="11" fill="#0f4a26"/><path d="M14 14h9c2.5 0 4 1.4 4 3.6V34c0-2-1.4-3.4-4-3.4h-9z" fill="#F4E3B2"/><path d="M34 14h-9c-2.5 0-4 1.4-4 3.6V34c0-2 1.4-3.4 4-3.4h9z" fill="#C9A227"/></svg></div>
-    <div><h1>سياسة الخصوصية — بستان المعرفة</h1><div style="opacity:.85;font-size:14px">آخر تحديث: 16 دجنبر 2026</div></div>
+    <div><h1>سياسة الخصوصية — بستان المعرفة</h1><div style="opacity:.85;font-size:14px">آخر تحديث: 17 دجنبر 2026</div></div>
   </div>
 </header>
 <div class="wrap">
   <div class="card">
-    <p><strong>الخلاصة:</strong> تطبيق «بستان المعرفة — التربية الإسلامية 6» لا يجمع أي معطيات شخصية، ولا يرسل أي شيء إلى أي خادم، ولا يحتوي على حسابات ولا إعلانات ولا أدوات تتبع.</p>
+    <p><strong>الخلاصة:</strong> تطبيق «بستان المعرفة — التربية الإسلامية 6» لا يجمع أي معطيات ولا يرسل أي معطى إلى أي خادم. لا حسابات، ولا إعلانات، ولا أدوات تتبع. الشي الوحيد القابل للتخصيص هو <strong>اسم المتعلم</strong>: اختياري، يكتبه المستخدم بنفسه، ويُحفظ في الجهاز وحده.</p>
     <div><span class="chip">بلا جمع معطيات</span><span class="chip">بلا إعلانات</span><span class="chip">بلا تتبع</span><span class="chip">يعمل بلا أنترنت</span></div>
   </div>
 
   <h2>1. المعطيات التي نجمعها</h2>
-  <p>لا نجمع أي معطى. التطبيق لا يطلب اسما ولا بريدا إلكترونيا ولا رقم هاتف، ولا ينشئ حسابا، ولا يستعمل أي معرّف إعلاني.</p>
+  <p>لا نجمع أي معطى، ولا نستقبل أي معطى في أي خادم. التطبيق لا يطلب بريدا إلكترونيا ولا رقم هاتف ولا ينشئ حسابا، ولا يستعمل أي معرّف إعلاني.</p>
+  <p>الشيء الوحيد الذي يمكن أن يُكتب هو <strong>اسم المتعلم</strong>، وهو اختياري تماما: يُكتب عند الضغط على زر الاسم في الشريط العلوي (نافذة صغيرة «اسم المتعلم»)، ويمكن تغييره أو تركه فارغا. هذا الاسم لا يُرسل إلى أي جهة، ولا يخرج من الجهاز.</p>
 
-  <h2>2. أين تُحفظ المعلومات</h2>
-  <p>اسم المتعلم الذي يكتبه في التطبيق (إن كتبه)، وتقدمه في الدروس، ونتائج الامتحانات، محفوظة <strong>داخل جهاز المستخدم فقط</strong> (التخزين المحلي للمتصفح أو التطبيق). لا تُرسل هذه المعلومات إلى أي جهة، ولا يمكننا الاطلاع عليها. حذف بيانات التطبيق من الجهاز يحذفها نهائيا.</p>
+  <h2>2. أين تُحفظ المعلومات بالضبط</h2>
+  <p>كل ما يحفظه التطبيق يوجد في التخزين المحلي للجهاز تحت مفتاح واحد اسمه <code>tarbiya6.v1</code>، على شكل نص JSON فيه خمسة حقول فقط:</p>
+  <ul>
+    <li><code>name</code>: اسم المتعلم إن كتبه (وإلا يبقى فارغا).</li>
+    <li><code>done</code>: الدروس التي أكملها.</li>
+    <li><code>exams</code>: نتائج الامتحانات.</li>
+    <li><code>visits</code>: عدد مرات فتح التطبيق.</li>
+    <li><code>badges</code>: الأوسمة التي حصل عليها.</li>
+  </ul>
+  <p>لا يوجد أي مفتاح آخر. وإذا كان التخزين المحلي معطّلا في المتصفح، يستعمل التطبيق بديلا محليا (<code>window.name</code>) لنفس النص، ويبقى في الجهاز. لا يمكننا نحن الاطلاع على هذه المعلومات، وحذف بيانات التطبيق من الجهاز يحذفها نهائيا.</p>
 
   <h2>3. الاتصال بالأنترنت</h2>
-  <p>التطبيق يعمل كاملا على الجهاز. الاتصال بالأنترنت يُستعمل فقط في أول زيارة لتحميل صفحة التطبيق وملفاتها (الصفحة، ملف التطبيق، الأيقونات)، وبعدها يحفظها التطبيق على الجهاز ليعمل بلا أنترنت. الصوت والتلاوات مدمجة داخل التطبيق ولا تُحمَّل من أي خادم.</p>
+  <p>التطبيق يعمل كاملا على الجهاز. عند أول فتح فقط يطلب من الشبكة: صفحة التطبيق نفسها، وملف التطبيق <code>manifest.json</code>، وأيقونته، مع طلب <code>favicon.ico</code> التلقائي من المتصفح. بعد ذلك يحفظها التطبيق على الجهاز ويعمل بلا أنترنت. لا يحدث أي طلب شبكي آخر أثناء الاستعمال: لا إرسال نتائج، ولا إحصاءات، ولا اتصال بأي خدمة خارجية. الصوت والتلاوات مدمجة داخل التطبيق ولا تُحمَّل من أي خادم.</p>
 
   <h2>4. الإعلانات وأدوات التتبع</h2>
   <p>لا توجد إعلانات، ولا أدوات تحليل أو تتبع، ولا مكتبات تابعة لجهات خارجية، ولا مشاركة لأي معطى مع أي طرف ثالث.</p>
 
   <h2>5. الأطفال</h2>
-  <p>التطبيق موجّه لتلاميذ المستوى السادس ابتدائي. لأنه لا يجمع أي معطى ولا يتطلب حسابا ولا يتيح تواصلا بين المستخدمين، فإنه لا يجمع أي معلومات من الأطفال.</p>
+  <p>التطبيق موجّه لتلاميذ المستوى السادس ابتدائي. لأنه لا يجمع أي معطى ولا يتطلب حسابا ولا يتيح تواصلا بين المستخدمين، فإنه لا يجمع أي معلومات من الأطفال. اسم المتعلم، إن كُتب، يبقى في الجهاز ولا يُرسل.</p>
 
   <h2>6. الأذونات</h2>
   <p>لا يطلب التطبيق أي إذن للوصول إلى الكاميرا أو الميكروفون أو جهات الاتصال أو الموقع الجغرافي أو الملفات.</p>
@@ -68,23 +78,24 @@
 
   <div class="en">
     <h2>Privacy Policy — Bustan al-Ma'rifa (بستان المعرفة)</h2>
-    <p class="muted">Last updated: December 16, 2026</p>
-    <p><strong>Summary:</strong> this app collects no personal data, sends nothing to any server, and contains no accounts, no ads and no tracking.</p>
+    <p class="muted">Last updated: December 17, 2026</p>
+    <p><strong>Summary:</strong> this app collects no data and sends nothing to any server. There are no accounts, no ads and no tracking. The only optional piece of information is the <strong>learner name</strong>, which the user types and which stays on the device.</p>
 
     <h3>1. Data we collect</h3>
-    <p>None. The app does not ask for a name, email address or phone number, does not create an account, and uses no advertising identifier.</p>
+    <p>None. We receive nothing on any server. The app does not ask for an email address or phone number, creates no account, and uses no advertising identifier.</p>
+    <p>The only thing that can be entered is the <strong>learner name</strong>, which is entirely optional: it is typed in a small prompt that opens from the name button in the top bar, and can be changed or left empty. It is never transmitted and never leaves the device.</p>
 
     <h3>2. Where information is stored</h3>
-    <p>The learner name the user optionally types, lesson progress and quiz results are stored <strong>only on the device</strong> (browser/app local storage). They are never transmitted, and we cannot access them. Clearing the app's data removes them permanently.</p>
+    <p>Everything the app saves lives in the device's local storage under a single key, <code>tarbiya6.v1</code>, as a JSON string with five fields: <code>name</code> (the learner name, if typed), <code>done</code> (completed lessons), <code>exams</code> (quiz results), <code>visits</code> (number of launches) and <code>badges</code>. No other key exists. If local storage is unavailable, the app uses a local fallback (<code>window.name</code>) holding the same string. We cannot access this data, and clearing the app's data removes it permanently.</p>
 
     <h3>3. Internet connection</h3>
-    <p>The app runs entirely on the device. The network is used only on the first visit, to download the app page and its files (page, manifest, icons); afterwards they are cached on the device so the app works offline. All audio is embedded in the app and is not streamed from any server.</p>
+    <p>The app runs entirely on the device. On the first launch only, it requests the app page itself, its <code>manifest.json</code>, its icon, and the browser's automatic <code>favicon.ico</code>. After that everything is cached on the device and the app works offline. No other network request happens during use: no results are uploaded, no analytics, no calls to any external service. All audio is embedded in the app and is not streamed.</p>
 
     <h3>4. Ads and tracking</h3>
     <p>No ads, no analytics or tracking tools, no third-party libraries, and no data shared with any third party.</p>
 
     <h3>5. Children</h3>
-    <p>The app is intended for sixth-grade pupils. Because it collects no data, requires no account and offers no user-to-user communication, it collects no information from children.</p>
+    <p>The app is intended for sixth-grade pupils. Because it collects no data, requires no account and offers no user-to-user communication, it collects no information from children. The learner name, if typed, stays on the device.</p>
 
     <h3>6. Permissions</h3>
     <p>The app requests no access to camera, microphone, contacts, location or files.</p>
