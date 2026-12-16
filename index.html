@@ -373,6 +373,9 @@ html:has(.zoom-ov.on),body:has(.zoom-ov.on){overflow:hidden}
 .takhrij.pending .tk-l{color:#6E6E63}
 
 </style>
+<link rel="manifest" href="./manifest.json">
+<meta name="theme-color" content="#186030">
+<link rel="apple-touch-icon" href="./icons/icon-192.png">
 </head>
 <body>
 <header class="topbar">
@@ -1362,5 +1365,6 @@ render();
 })();
 
 </script>
+<script>if("serviceWorker" in navigator){addEventListener("load",function(){navigator.serviceWorker.register("./sw.js")})}</script>
 </body>
 </html>
